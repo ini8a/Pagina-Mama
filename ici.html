@@ -886,13 +886,26 @@ function iniciarGaleria() {
   }
 
   function actualizarEnlaces() {
-    const filtroActual = new URL(window.location).searchParams.get('filtro');
-    document.querySelectorAll('.cuadro a').forEach(enlace => {
-      const url = new URL(enlace.href, window.location.origin);
-      if (filtroActual) url.searchParams.set('filtro', filtroActual);
-      enlace.href = url.toString();
-    });
-  }
+  const urlActual = new URL(window.location.href);
+  const filtroActual = urlActual.searchParams.get('filtro');
+
+  document.querySelectorAll('.cuadro a').forEach(enlace => {
+    const url = new URL(enlace.href, window.location.origin);
+
+    if (filtroActual) {
+      url.searchParams.set('filtro', filtroActual);
+    }
+
+    // Guardar el identificador del cuadro de origen
+    const cuadro = enlace.closest('.cuadro');
+
+    if (cuadro) {
+      url.searchParams.set('origen', cuadro.id);
+    }
+
+    enlace.href = url.toString();
+  });
+}
 
   function ordenarCuadros(actualizarURL = true) {
     const orden = select.value;

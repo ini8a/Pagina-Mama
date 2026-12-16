@@ -906,7 +906,7 @@ function iniciarGaleria() {
     }
 
     // ---- FILTROS POR REGIÓN O TEMÁTICA ----
-    if (orden === 'navarra' || orden === 'guipuzcoa' || orden === 'sanfermin') { // Añadido 'sanfermin'
+    if (orden === 'navarra' || orden === 'guipuzcoa' || orden === 'sanfermin' || orden === 'hortensias') { // Añadido 'sanfermin'
       const obras = {
         navarra: [
           'Kiosko Plaza Castillo', 'Caravinagre', 'Verrugas',
@@ -935,6 +935,9 @@ function iniciarGaleria() {
           'Verrugas',
           'Gigantes',
           'San Fermín en procesión (lateral) en tonos azules'
+        ],
+        hortensias: [
+          'Hortensias', 'Hortensias azules', 'Hortensias rosas'
         ]
       };
       cuadros.forEach(c => {

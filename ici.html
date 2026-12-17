@@ -985,8 +985,8 @@ function iniciarGaleria() {
 
     const obtenerTecnica = c => {
       const t = c.querySelector('p:nth-of-type(1)')?.innerText.toLowerCase() || '';
-      if (t.includes('óleo')) return 1;
-      if (t.includes('acrílico')) return 2;
+      if (t.includes('acrílico')) return 1;
+      if (t.includes('óleo')) return 2;
       if (t.includes('acuarela')) return 3;
       return 4;
     };

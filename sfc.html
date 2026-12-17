@@ -372,7 +372,7 @@
         </div>
       </div>
       
-      <a class="volver" href="ici.html#cuadro-sfc">← Volver a la galería</a>
+      <a class="volver" id="volverGaleria" href="ici.html"> ← Volver a la galería</a>
     </div>
   </div>
 
@@ -462,7 +462,37 @@
     }
   });
 </script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
 
+  const parametros = new URLSearchParams(window.location.search);
+
+  const filtro = parametros.get("filtro");
+  const origen = parametros.get("origen");
+
+  const botonVolver = document.getElementById("volverGaleria");
+
+  if (botonVolver) {
+
+    let url = "ici.html";
+
+    const params = new URLSearchParams();
+
+    if (filtro) {
+      params.set("filtro", filtro);
+    }
+
+    if (origen) {
+      url += "?" + params.toString() + "#" + origen;
+    } else {
+      url += "#galeria";
+    }
+
+    botonVolver.href = url;
+  }
+
+});
+</script>
   
 
 </body>
